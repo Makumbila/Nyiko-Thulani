@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedding Invitation – Thulani & Nyiko</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <!-- Falling Hearts and Petals Container -->
+  <div id="heartsContainer"></div>
+  <div id="petalsContainer"></div>
+  <!-- Flying Quotes Container -->
+  <div id="quotesContainer"></div>
+
+  <!-- Hero Section -->
+  <header class="hero parallax-element parallax-base">
+    <!-- Wedding Rings Animation -->
+    <div class="rings-container">
+      <div class="ring ring1"></div>
+      <div class="ring ring2"></div>
+    </div>
+
+    <h1>Thulani Mathebula <span>&</span> Nyiko Maluleke</h1>
+    <p style="font-size: 1.2rem; margin: 1rem 0;">Join us on <strong>27 December 2025</strong> at Nsimbhi Assemble of God Church</p>
+
+    <div id="countdown" class="countdown">
+      <div><span id="days">00</span><small>Days</small></div>
+      <div><span id="hours">00</span><small>Hours</small></div>
+      <div><span id="minutes">00</span><small>Minutes</small></div>
+      <div><span id="seconds">00</span><small>Seconds</small></div>
+    </div>
+
+    <canvas id="backgroundCanvas"></canvas>
+
+    <button id="musicBtn">🎵 Play Music</button>
+    <button id="calendarBtn">📅 Add to Calendar</button>
+    <audio id="bgm" loop>
+      <source src="https://cdn.pixabay.com/download/audio/2022/10/20/audio_0f4f7f4cc0.mp3?filename=romantic-melody-12461.mp3" type="audio/mpeg">
+    </audio>
+  </header>
+
+  <!-- Details -->
+  <section class="details">
+    <h2>Wedding Details</h2>
+    <ul style="list-style: none; padding: 0; font-size: 1.1rem;">
+      <li style="margin: 1rem 0;"><strong>Date:</strong> Saturday, 27 December 2025</li>
+      <li style="margin: 1rem 0;"><strong>Time:</strong> Ceremony starts at 10:00am</li>
+      <li style="margin: 1rem 0;"><strong>Theme:</strong> Traditional attire (Purple & White)</li>
+      <li style="margin: 1rem 0;"><strong>Venue:</strong> Nsimbhi Assemble of God Church, South Africa</li>
+    </ul>
+    <h2>Wedding Venue Direction </h2>  <p>Nsimbhi Village, Malamulele, Limpopo (Near Punda Maria Road)</p>  <iframe     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3500.392002659296!2d31.141!3d-22.991!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1ec3b4f5a4b5a9d3%3A0x2a7e8b8f1b3cf1d!2sNsimbhi%20Village%2C%20Limpopo!5e0!3m2!1sen!2sza!4v1692222222222!5m2!1sen!2sza"    width="100%"    height="300"    style="border:0; border-radius:10px;"    allowfullscreen=""    loading="lazy"    referrerpolicy="no-referrer-when-downgrade">  </iframe>
+  </section>
+
+ 
+  <!-- Photo Slideshow Gallery -->
+<section class="gallery">
+  <h2>Our Photo Gallery</h2>
+  <div class="slideshow-container">
+    <img class="slide active" src="1.jpg" alt="Photo 1" onclick="openLightbox(this.src)">
+    <img class="slide" src="2.jpg" alt="Photo 2" onclick="openLightbox(this.src)">
+    <img class="slide" src="3.jpg" alt="Photo 3" onclick="openLightbox(this.src)">
+    <img class="slide" src="4.jpg" alt="Photo 4" onclick="openLightbox(this.src)">
+    <img class="slide" src="4.jpg" alt="Photo 5" onclick="openLightbox(this.src)">
+    <img class="slide" src="4.jpg" alt="Photo 6" onclick="openLightbox(this.src)">
+  </div>
+  <div class="slide-nav">
+    <span class="dot active" onclick="currentSlide(1)"></span>
+    <span class="dot" onclick="currentSlide(2)"></span>
+    <span class="dot" onclick="currentSlide(3)"></span>
+    <span class="dot" onclick="currentSlide(4)"></span>
+    <span class="dot" onclick="currentSlide(5)"></span>
+    <span class="dot" onclick="currentSlide(6)"></span>
+  </div>
+</section>
+
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="close">&times;</span>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="">
+    </div>
+  </div>
+
+  <!-- Invitation Video -->
+  <section class="video-section">
+    <h2>Our Invitation Video</h2>
+    <div class="video-container">
+      <iframe 
+        id="inviteVideo"
+        src="https://www.youtube.com/embed/dQw4w9WgXcQ?enablejsapi=1" 
+        title="Wedding Invitation Video" 
+        frameborder="0" 
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+        allowfullscreen>
+      </iframe>
+    </div>
+  </section>
+
+  <!-- QR Code Section -->
+  <section class="qr-section">
+    <h2>Share Our Wedding</h2>
+    <p>Scan or share this QR code with family and friends!</p>
+    <div class="qr-container">
+      <div id="qrcode"></div>
+      <div class="qr-actions">
+        <button onclick="downloadQR()">📱 Download QR</button>
+        <button onclick="shareInvitation()">📤 Share Invitation</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+ <!-- RSVP -->
+<section class="rsvp">
+  <h2>RSVP</h2>
+  <form id="rsvpForm">
+    <input type="text" name="name" placeholder="Full Name" required>
+    <input type="email" name="email" placeholder="Email Address" required>
+    <select name="attendance" required>
+      <option value="">Will you attend?</option>
+      <option value="Yes">Yes, with joy! 🎉</option>
+      <option value="No">Sorry, can't make it 💔</option>
+    </select>
+    <input type="number" name="guests" placeholder="Number of Guests" min="0" value="1" required>
+    <textarea name="message" placeholder="Special message for the couple (optional)" rows="4"></textarea>
+    <button type="submit">💌 Send RSVP</button>
+  </form>
+  <p id="rsvpMsg" style="color: #9333ea; font-weight: bold; margin-top: 1rem;"></p>
+</section>
+
+  <footer>
+    <p>💕 We can't wait to celebrate with you! 💕</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
